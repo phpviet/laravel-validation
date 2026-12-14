@@ -1,31 +1,29 @@
+<h1 align="center">Laravel Validation VN</h1>
+
 <p align="center">
-    <a href="https://github.com/laravel" target="_blank">
-        <img src="https://avatars0.githubusercontent.com/u/958072" height="100px">
-    </a>
-    <h1 align="center">Laravel Validation</h1>
-    <br>
-    <p align="center">
-    <a href="https://packagist.org/packages/phpviet/laravel-validation"><img src="https://img.shields.io/packagist/v/phpviet/laravel-validation.svg?style=flat-square" alt="Latest version"></a>
-    <a href="https://travis-ci.org/phpviet/laravel-validation"><img src="https://img.shields.io/travis/phpviet/laravel-validation/master.svg?style=flat-square" alt="Build status"></a>
-    <a href="https://scrutinizer-ci.com/g/phpviet/laravel-validation"><img src="https://img.shields.io/scrutinizer/g/phpviet/laravel-validation.svg?style=flat-square" alt="Quantity score"></a>
-    <a href="https://styleci.io/repos/187064051"><img src="https://styleci.io/repos/187064051/shield?branch=master" alt="StyleCI"></a>
-    <a href="https://packagist.org/packages/phpviet/laravel-validation"><img src="https://img.shields.io/packagist/dt/phpviet/laravel-validation.svg?style=flat-square" alt="Total download"></a>
-    <a href="https://packagist.org/packages/phpviet/laravel-validation"><img src="https://img.shields.io/packagist/l/phpviet/laravel-validation.svg?style=flat-square" alt="License"></a>
-    </p>
+    <a href="https://github.com/quochao5622/laravel-validation/actions/workflows/tests.yml"><img src="https://github.com/quochao5622/laravel-validation/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+    <a href="https://packagist.org/packages/quochao5622/laravel-validation-vn"><img src="https://img.shields.io/packagist/v/quochao5622/laravel-validation-vn.svg?style=flat-square" alt="Latest version"></a>
+    <a href="https://packagist.org/packages/quochao5622/laravel-validation-vn"><img src="https://img.shields.io/packagist/l/quochao5622/laravel-validation-vn.svg?style=flat-square" alt="License"></a>
 </p>
 
 ## Thông tin
 
-Laravel validation hổ trợ kiểm tra các kiểu dữ liệu đặc thù trong nước ta.
+Laravel validation hỗ trợ kiểm tra các kiểu dữ liệu đặc thù tại Việt Nam.
+
+> Đây là bản phát triển tiếp từ [phpviet/laravel-validation](https://github.com/phpviet/laravel-validation), hỗ trợ **PHP ^8.2** và **Laravel 11 / 12**, không còn phụ thuộc `phpviet/validation` và `respect/validation`.
+
+## Yêu cầu
+
+- PHP ^8.2
+- Laravel 11.x hoặc 12.x
 
 ## Cài đặt
 
-Cài đặt Laravel Validation thông qua [Composer](https://getcomposer.org):
+Cài đặt thông qua [Composer](https://getcomposer.org):
 
 ```bash
-composer require phpviet/laravel-validation
+composer require quochao5622/laravel-validation-vn
 ```
-
 ## Cách sử dụng
 
 ### Các kiểu dữ liệu được hổ trợ kiểm tra hiện tại
