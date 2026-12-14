@@ -1,25 +1,33 @@
 {
-    "name": "phpviet/laravel-validation",
-    "description": "Laravel validation hổ trợ kiểm tra dữ liệu đặc thù trong nước",
+    "name": "quochao5622/laravel-validation-vn",
+    "description": "Laravel validation rules for Vietnam-specific data: mobile, land line, ID number and IP address",
     "keywords": [
-        "phpviet",
-        "laravel-validation"
+        "laravel",
+        "validation",
+        "vietnam",
+        "phpviet"
     ],
-    "homepage": "https://github.com/phpviet/laravel-validation",
+    "homepage": "https://github.com/quochao5622/laravel-validation",
     "license": "MIT",
     "authors": [
         {
+            "name": "quochao5622",
+            "email": "thomaszen63@gmail.com"
+        },
+        {
             "name": "Vuong Xuong Minh",
-            "email": "vuongxuongminh@gmail.com"
+            "email": "vuongxuongminh@gmail.com",
+            "role": "Original author (phpviet/laravel-validation)"
         }
     ],
     "require": {
-        "php": "^7.1",
-        "phpviet/validation": "^1.0",
-        "illuminate/support": "^5.7 || ^6.0 || ^7.0"
+        "php": "^8.2",
+        "illuminate/support": "^11.0 || ^12.0",
+        "mlocati/ip-lib": "^1.18"
     },
     "require-dev": {
-        "orchestra/testbench": "^3.7 || ^4.0 || ^5.0"
+        "orchestra/testbench": "^9.0 || ^10.0",
+        "phpunit/phpunit": "^10.5 || ^11.0"
     },
     "autoload": {
         "psr-4": {
@@ -31,17 +39,17 @@
             "PHPViet\\Laravel\\Validation\\Tests\\": "tests"
         }
     },
+    "scripts": {
+        "test": "phpunit"
+    },
     "config": {
         "sort-packages": true
     },
     "extra": {
-        "branch-alias": {
-            "dev-master": "1.0-dev"
-        },
         "laravel": {
             "providers": [
                 "PHPViet\\Laravel\\Validation\\ServiceProvider"
             ]
         }
-	}
+    }
 }

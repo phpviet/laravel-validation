@@ -1,6 +1,6 @@
 <?php
 /**
- * @link https://github.com/phpviet/laravel-validation
+ * @link https://github.com/quochao5622/laravel-validation
  *
  * @copyright (c) PHP Viet
  * @license [MIT](https://opensource.org/licenses/MIT)

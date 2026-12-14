@@ -1,6 +1,9 @@
 <?php
+
+declare(strict_types=1);
+
 /**
- * @link https://github.com/phpviet/laravel-validation
+ * @link https://github.com/quochao5622/laravel-validation
  *
  * @copyright (c) PHP Viet
  * @license [MIT](https://opensource.org/licenses/MIT)
@@ -8,25 +11,20 @@
 
 namespace PHPViet\Laravel\Validation\Rules;
 
-use PHPViet\Validation\Validator;
+use PHPViet\Laravel\Validation\Support\IdNumber;
 
 /**
  * @author Vuong Minh <vuongxuongminh@gmail.com>
+ *
  * @since 1.0.0
  */
 class IdVN extends CallableRule
 {
-    /**
-     * {@inheritdoc}
-     */
     public function passes($attribute, $value): bool
     {
-        return Validator::idVN()->validate($value);
+        return IdNumber::isValid($value);
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function message(): string
     {
         return __('phpVietValidation::validation.id');
