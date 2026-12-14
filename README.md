@@ -176,7 +176,7 @@ Nếu như bạn muốn thay đổi các error message thì hãy publish resourc
 php artisan vendor:publish
 ```
 
-Sau khi publish xong bạn hãy vào `resources/lang/vendor/phpVietValidation` để thao tác chỉnh sửa theo ý bạn.
+Sau khi publish xong bạn hãy vào `lang/vendor/phpVietValidation` để thao tác chỉnh sửa theo ý bạn.
 
 ## Dành cho nhà phát triển
 
