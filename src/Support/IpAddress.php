@@ -29,6 +29,9 @@ final class IpAddress
     /** @var array<string, array<int|string, mixed>> */
     private static array $ranges = [];
 
+    /** @var array<string, \IPLib\Range\RangeInterface|null> */
+    private static array $subnets = [];
+
     public static function isVietnam(mixed $value, ?int $version = null): bool
     {
         if ($version !== null && $version !== self::IPV4 && $version !== self::IPV6) {
@@ -60,15 +63,10 @@ final class IpAddress
      */
     private static function findRanges(string $ip, int $version): ?array
     {
-        if ($version === self::IPV4) {
-            $keys = explode('.', $ip);
-            $map = self::load('v4');
-        } else {
-            $keys = explode(':', $ip);
-            $map = self::load('v6');
-        }
+        [$separator, $family] = $version === self::IPV4 ? ['.', 'v4'] : [':', 'v6'];
+        $map = self::load($family);
 
-        while (($key = array_shift($keys)) !== null) {
+        foreach (explode($separator, $ip) as $key) {
             if (isset($map[$key])) {
                 $map = $map[$key];
 
@@ -87,7 +85,7 @@ final class IpAddress
     private static function inRanges(AddressInterface $ip, array $ranges): bool
     {
         foreach ($ranges as [$begin, $end]) {
-            $subnet = Factory::getRangeFromBoundaries($begin, $end);
+            $subnet = self::$subnets[$begin.'-'.$end] ??= Factory::getRangeFromBoundaries($begin, $end);
 
             if ($subnet !== null && $subnet->contains($ip)) {
                 return true;

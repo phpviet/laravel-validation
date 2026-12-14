@@ -22,6 +22,7 @@ jobs:
           coverage: none
       - name: Install dependencies
         run: |
+          # Laravel 11.x has published advisories fixed only in later patch releases; the package supports the whole 11.x line.
           composer config audit.block-insecure false
           composer require "illuminate/support:${{ matrix.laravel }}" --no-interaction --no-update
           composer update --prefer-dist --no-interaction --no-progress

@@ -16,6 +16,9 @@ namespace PHPViet\Laravel\Validation\Support;
  */
 final class PhoneNumber
 {
+    /** @var array<string, string> */
+    private static array $patterns = [];
+
     private const MOBILE_HEADS = ['3[2-9]', '5[2689]', '7[06-9]', '8[1-9]', '9[0-9]'];
 
     private const LAND_LINE_HEADS = [
@@ -25,23 +28,25 @@ final class PhoneNumber
 
     public static function isMobile(mixed $value): bool
     {
-        return self::match(self::MOBILE_HEADS, $value);
+        return self::match('mobile', self::MOBILE_HEADS, $value);
     }
 
     public static function isLandLine(mixed $value): bool
     {
-        return self::match(self::LAND_LINE_HEADS, $value);
+        return self::match('land_line', self::LAND_LINE_HEADS, $value);
     }
 
     /**
      * @param  list<string>  $heads
      */
-    private static function match(array $heads, mixed $value): bool
+    private static function match(string $key, array $heads, mixed $value): bool
     {
         if (! is_string($value) && ! is_int($value)) {
             return false;
         }
 
-        return preg_match('~^(\+?84|0)('.implode('|', $heads).')\d{7}\z~', (string) $value) === 1;
+        $pattern = self::$patterns[$key] ??= '~^(\+?84|0)('.implode('|', $heads).')\d{7}\z~';
+
+        return preg_match($pattern, (string) $value) === 1;
     }
 }

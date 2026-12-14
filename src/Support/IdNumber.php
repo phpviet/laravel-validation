@@ -17,6 +17,8 @@ namespace PHPViet\Laravel\Validation\Support;
  */
 final class IdNumber
 {
+    private static ?string $pattern = null;
+
     public static function isValid(mixed $value): bool
     {
         if (! is_string($value) && ! is_int($value)) {
@@ -28,7 +30,7 @@ final class IdNumber
 
     public static function pattern(): string
     {
-        return '~^(('.implode(')|(', [
+        return self::$pattern ??= '~^(('.implode(')|(', [
             self::idPart(false),
             self::idPart(true),
             self::chipIdPart(),
